@@ -85,15 +85,16 @@ public class ViewPrincipalController implements Initializable {
     // Método para cargar vistas en el centro
     private void cargarVista(String fxmlPath) {
         try {
-           FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-           Node vista = loader.load();
-
-      
-
-           borderPane.setCenter(vista);
-       } catch (IOException e) {
-           e.printStackTrace();
-       }   
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Node vista = loader.load();
+        
+            borderPane.setCenter(vista);   // ← Esto debe estar
+        
+            System.out.println("✓ Vista cargada: " + fxmlPath);
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.err.println("✗ Error cargando: " + fxmlPath);
+        }  
     }
     
     
