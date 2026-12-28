@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="rootPane" prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:id="rootPane" prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
 
     <!-- Barra superior con botones -->
     <top>
@@ -31,13 +31,12 @@
     <center>
         <TableView fx:id="tablaProductos" style="-fx-padding: 0;">
             <columns>
-                <TableColumn fx:id="colId" prefWidth="60" text="ID" />
-                <TableColumn fx:id="colCodigo" prefWidth="110" text="Código" />
-                <TableColumn fx:id="colNombre" prefWidth="220" text="Nombre" />
-                <TableColumn fx:id="colDescripcion" prefWidth="280" text="Descripción" />
-                <TableColumn fx:id="colPrecio" prefWidth="110" text="Precio ($)" />
-                <TableColumn fx:id="colStock" prefWidth="90" text="Stock" />
-                <TableColumn fx:id="colCategoria" prefWidth="130" text="Categoría" />
+                <TableColumn fx:id="colCodigo" prefWidth="71.0" text="Código" />
+                <TableColumn fx:id="colNombre" prefWidth="134.0" text="Nombre" />
+                <TableColumn fx:id="colDescripcion" prefWidth="170.0" text="Descripción" />
+                <TableColumn fx:id="colPrecio" prefWidth="81.0" text="Precio ($)" />
+                <TableColumn fx:id="colStock" prefWidth="56.0" text="Stock" />
+                <TableColumn fx:id="colCategoria" prefWidth="148.0" text="Categoría" />
             </columns>
         </TableView>
     </center>

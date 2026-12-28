@@ -55,37 +55,53 @@ public class ViewLoginController implements Initializable {
     private void eventAction(ActionEvent event) {
         String username = txtUser.getText();
         String password = txtPassword.getText();
+        boolean user_or_pass_is_empty ;
+        user_or_pass_is_empty = username.isBlank() || password.isBlank() ;
+        Alert alert1 = new Alert(Alert.AlertType.ERROR);   
+       
+        if(user_or_pass_is_empty){
+                
+                alert1.setTitle("Error");
+                alert1.setHeaderText(null);
+                alert1.setContentText("Usuario o Contraseña Vacio");
+                alert1.showAndWait();
+                
+        }else{
+            try {
+                    if (DatabaseQuery.validateLogin(username, password)) {
+                        // Cargar ViewPrincipal.fxml
+                        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/ViewPrincipal.fxml"));
+                        Parent root = loader.load();
 
-        try {
-            if (DatabaseQuery.validateLogin(username, password)) {
-                // Cargar ViewPrincipal.fxml
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/ViewPrincipal.fxml"));
-                Parent root = loader.load();
+                        // Obtener el controlador de la ventana principal
+                        ViewPrincipalController principalController = loader.getController();
+                        principalController.initData(username); // Pasar el nombre de usuario
 
-                // Obtener el controlador de la ventana principal
-                ViewPrincipalController principalController = loader.getController();
-                principalController.initData(username); // Pasar el nombre de usuario
+                        // Obtener el Stage actual
+                        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-                // Obtener el Stage actual
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                        // Reemplazar el contenido de la escena actual (sin crear una nueva Scene)
+                        stage.getScene().setRoot(root);
+                    } else {
+                        // Login fallido: mostrar error
 
-                // Reemplazar el contenido de la escena actual (sin crear una nueva Scene)
-                stage.getScene().setRoot(root);
-            } else {
-                // Login fallido: mostrar error
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error");
-                alert.setHeaderText(null);
-                alert.setContentText("Usuario o contraseña incorrectos.");
-                alert.showAndWait();
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("Error");
+                        alert.setHeaderText(null);
+                        alert.setContentText("Usuario o contraseña incorrectos.");
+                        alert.showAndWait();
+                    }
+                } catch (SQLException | IOException e) {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Error");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Error: " + e.getMessage());
+                    alert.showAndWait();
+                }
             }
-        } catch (SQLException | IOException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Error: " + e.getMessage());
-            alert.showAndWait();
-        }
+        
+        
+        
     }  
         
     
